@@ -1,6 +1,6 @@
 {
   "version": "2.5.7",
-  "downloadUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/artifacts/publish/win-x64/180HzSetupHub.exe",
+  "downloadUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/installer/180HzSetupHubSetup.exe",
   "installerUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/installer/180HzSetupHubSetup.exe",
   "releaseNotes": "v2.5.7 — Fixed app update not prompting (version check + download). Removed bundled apps; apps now download on demand. Faster, more reliable installs."
 }
