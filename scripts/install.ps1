@@ -35,7 +35,7 @@ if (-not $isElevated) {
 if ($Standalone) {
     Write-Host " [*] Mode: Standalone Full Offline Package (~81 MB)" -ForegroundColor Cyan
     $urls = @(
-        "https://github.com/tanjeem180hz/180HzSetupHub/raw/main/artifacts/publish/win-x64/180HzSetupHub.exe",
+        "https://github.com/tanjeem180hz/180HzSetupHub/releases/latest/download/180HzSetupHub.exe",
         "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/artifacts/publish/win-x64/180HzSetupHub.exe"
     )
 
@@ -54,9 +54,7 @@ if ($Standalone) {
 } else {
     Write-Host " [*] Mode: Official Bootstrapper Installer (~3.6 MB)" -ForegroundColor Cyan
     $urls = @(
-        "https://github.com/tanjeem180hz/180HzSetupHub/raw/main/artifacts/installer/180HzSetupHubSetup.exe",
-        "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/artifacts/installer/180HzSetupHubSetup.exe",
-        "https://github.com/tanjeem180hz/180HzSetupHub/raw/main/installer/180HzSetupHubSetup.exe",
+        "https://github.com/tanjeem180hz/180HzSetupHub/releases/latest/download/180HzSetupHubSetup.exe",
         "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/installer/180HzSetupHubSetup.exe"
     )
 
@@ -67,6 +65,7 @@ if ($Standalone) {
 
 Write-Host " [*] Downloading package from GitHub..." -ForegroundColor Cyan
 
+$expectedHash = ""; try { $manifest = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/version.json" -UseBasicParsing -TimeoutSec 15; if ($Standalone) { $expectedHash = [string]$manifest.exeSha256 } else { $expectedHash = [string]$manifest.installerSha256 } } catch { $expectedHash = "" }
 $downloadSuccess = $false
 foreach ($url in $urls) {
     try {
@@ -83,7 +82,7 @@ foreach ($url in $urls) {
         $webClient.DownloadFile($url, $targetExe)
 
         if ((Test-Path -LiteralPath $targetExe) -and ((Get-Item -LiteralPath $targetExe).Length -ge $minSizeBytes)) {
-            $downloadSuccess = $true
+            if (-not [string]::IsNullOrWhiteSpace($expectedHash)) { $actualHash = (Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash; if ($actualHash -ine $expectedHash.Trim()) { Write-Host " Warning: SHA256 mismatch. Trying next fallback..." -ForegroundColor Yellow; throw "SHA256 mismatch." } Write-Host " [OK] SHA256 verified." -ForegroundColor Green }; $downloadSuccess = $true
             $sizeMb = [Math]::Round(((Get-Item -LiteralPath $targetExe).Length / 1MB), 2)
             Write-Host " [OK] Download completed successfully ($sizeMb MB)." -ForegroundColor Green
             break
@@ -98,7 +97,7 @@ if (-not $downloadSuccess) {
     try {
         Invoke-WebRequest -Uri $urls[0] -OutFile $targetExe -UseBasicParsing -TimeoutSec 120
         if ((Test-Path -LiteralPath $targetExe) -and ((Get-Item -LiteralPath $targetExe).Length -ge $minSizeBytes)) {
-            $downloadSuccess = $true
+            if (-not [string]::IsNullOrWhiteSpace($expectedHash)) { $actualHash = (Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash; if ($actualHash -ine $expectedHash.Trim()) { Write-Host " Warning: SHA256 mismatch. Trying next fallback..." -ForegroundColor Yellow; throw "SHA256 mismatch." } Write-Host " [OK] SHA256 verified." -ForegroundColor Green }; $downloadSuccess = $true
             $sizeMb = [Math]::Round(((Get-Item -LiteralPath $targetExe).Length / 1MB), 2)
             Write-Host " [OK] Download completed successfully via web request ($sizeMb MB)." -ForegroundColor Green
         }
@@ -108,7 +107,7 @@ if (-not $downloadSuccess) {
 if (-not $downloadSuccess) {
     Write-Host ""
     Write-Host " [X] Failed to download package. Please check your internet connection." -ForegroundColor Red
-    Write-Host "     Manual Download: https://github.com/tanjeem180hz/180HzSetupHub/raw/main/artifacts/installer/180HzSetupHubSetup.exe" -ForegroundColor Yellow
+    Write-Host "     Manual Download: https://github.com/tanjeem180hz/180HzSetupHub/releases/latest/download/180HzSetupHubSetup.exe" -ForegroundColor Yellow
     Write-Host "     Repository:      https://github.com/tanjeem180hz/180HzSetupHub" -ForegroundColor Cyan
     exit 1
 }
