@@ -1,6 +1,17 @@
 {
-  "version": "2.5.7",
-  "downloadUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/installer/180HzSetupHubSetup.exe",
+  "version": "2.5.8",
+  "buildDate": "2027-01-01",
+  "commitSha": "e9f26747a7db2531314502228c17342618297b54",
+  "productName": "180Hz Setup Hub",
+  "repository": "https://github.com/tanjeem180hz/180HzSetupHub",
+  "releaseNotes": "v2.5.8 - Fixed portable app download (HTTP 404) so fresh install and self-update work again. Portable and installer are published in the repo and as release assets, with SHA256 verification.",
+  "exeSha256": "E86071C2555AD00C4BC70DCD2EEC2300A942AB4DE115EFA75FFB6AECEB414D26",
+  "deltaOnly": false,
+  "forceFullBinary": true,
+  "deltaSizeText": "Delta Patch (~150 KB)",
+  "fullSizeText": "Full App (~82 MB)",
+  "downloadUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/artifacts/publish/win-x64/180HzSetupHub.exe",
+  "fallbackUrl": "https://github.com/tanjeem180hz/180HzSetupHub/releases/latest/download/180HzSetupHub.exe",
   "installerUrl": "https://raw.githubusercontent.com/tanjeem180hz/180HzSetupHub/main/installer/180HzSetupHubSetup.exe",
-  "releaseNotes": "v2.5.7 — Fixed app update not prompting (version check + download). Removed bundled apps; apps now download on demand. Faster, more reliable installs."
+  "installerSha256": "E4EAEEF8C576B3D0DC43F6E7C0D4699222446111A00DE61123BECC63A119B00F"
 }
